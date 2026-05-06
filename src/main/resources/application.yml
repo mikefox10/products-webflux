@@ -1,0 +1,38 @@
+spring:
+  application:
+    name: webflux-demo
+
+  # R2DBC - H2 en memoria reactivo
+  r2dbc:
+    url: r2dbc:h2:mem:///productsdb?options=DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    username: sa
+    password:
+
+  # H2 Console (opcional, para inspeccionar)
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+  # SQL init
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+      data-locations: classpath:data.sql
+
+server:
+  port: 8080
+
+# Swagger / OpenAPI
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    enabled: true
+
+logging:
+  level:
+    com.demo.webflux: DEBUG
+    org.springframework.r2dbc: DEBUG
